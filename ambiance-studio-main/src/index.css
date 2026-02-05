@@ -1,0 +1,306 @@
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode - Primary Dining Experience */
+    --background: 40 33% 97%; /* #FAF8F5 warm off-white */
+    --foreground: 0 0% 11%; /* #1C1C1C */
+    
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 0 0% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+    
+    --primary: 30 45% 42%; /* #9C6B3D warm copper */
+    --primary-foreground: 40 33% 97%;
+    
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 0 0% 11%;
+    
+    --muted: 40 15% 92%;
+    --muted-foreground: 0 0% 42%; /* #6B6B6B */
+    
+    --accent: 30 45% 42%;
+    --accent-foreground: 40 33% 97%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 30 45% 42%;
+    
+    --radius: 0.5rem;
+    
+    /* Custom restaurant tokens */
+    --copper: 30 45% 42%;
+    --copper-light: 30 40% 55%;
+    --warm-cream: 40 33% 97%;
+    --charcoal: 0 0% 11%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(40 33% 97% / 0) 0%, hsl(40 33% 97% / 0.8) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(40 20% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(0 0% 0% / 0.12);
+    --shadow-glow: 0 0 40px -10px hsl(30 45% 42% / 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Evening / Bar Ambience */
+    --background: 140 12% 6%; /* #0F1210 deep olive charcoal */
+    --foreground: 0 0% 96%; /* #F5F5F5 */
+    
+    --card: 140 10% 9%; /* #161A17 */
+    --card-foreground: 0 0% 96%;
+    
+    --popover: 140 10% 9%;
+    --popover-foreground: 0 0% 96%;
+    
+    --primary: 38 45% 56%; /* #C89B5E soft gold */
+    --primary-foreground: 140 12% 6%;
+    
+    --secondary: 140 8% 14%;
+    --secondary-foreground: 0 0% 96%;
+    
+    --muted: 140 6% 16%;
+    --muted-foreground: 0 0% 60%; /* #9A9A9A */
+    
+    --accent: 38 45% 56%;
+    --accent-foreground: 140 12% 6%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 140 6% 18%;
+    --input: 140 6% 18%;
+    --ring: 38 45% 56%;
+    
+    /* Custom restaurant tokens */
+    --copper: 38 45% 56%;
+    --copper-light: 38 40% 65%;
+    --warm-cream: 0 0% 96%;
+    --charcoal: 140 12% 6%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(140 12% 6% / 0) 0%, hsl(140 12% 6% / 0.9) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(140 10% 9%) 0%, hsl(140 8% 12%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 12px 40px -8px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 40px -10px hsl(38 45% 56% / 0.2);
+
+    --sidebar-background: 140 10% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 38 45% 56%;
+    --sidebar-primary-foreground: 140 12% 6%;
+    --sidebar-accent: 140 6% 14%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 140 6% 16%;
+    --sidebar-ring: 38 45% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-medium tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero Typography */
+  .heading-hero {
+    @apply text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium leading-[1.1] tracking-tight;
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .heading-display {
+    @apply text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.15];
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .heading-section {
+    @apply text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.2];
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .heading-subsection {
+    @apply text-2xl md:text-3xl font-medium leading-[1.25];
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .body-large {
+    @apply text-lg md:text-xl leading-relaxed text-muted-foreground;
+  }
+  
+  .body-base {
+    @apply text-base leading-relaxed;
+  }
+  
+  .caption {
+    @apply text-sm uppercase tracking-[0.2em] text-muted-foreground font-medium;
+  }
+  
+  .menu-price {
+    @apply text-sm tracking-wide text-primary font-medium;
+    font-family: 'Playfair Display', serif;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  /* Button Variants */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground font-medium 
+           rounded-sm transition-all duration-300 ease-out
+           hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 border border-foreground/20 text-foreground font-medium
+           rounded-sm transition-all duration-300 ease-out
+           hover:bg-foreground hover:text-background hover:border-foreground
+           focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 text-foreground font-medium
+           transition-all duration-300 ease-out
+           hover:text-primary
+           focus:outline-none;
+  }
+  
+  /* Card Styles */
+  .card-elevated {
+    @apply bg-card rounded-lg p-6 md:p-8 transition-all duration-500 ease-out;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .card-elevated:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-4px);
+  }
+  
+  /* Section Spacing */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+  
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-6;
+  }
+  
+  .container-wide {
+    @apply max-w-7xl mx-auto px-6;
+  }
+  
+  /* Divider */
+  .divider-elegant {
+    @apply w-16 h-px bg-primary/40 mx-auto my-8;
+  }
+  
+  /* Image Styles */
+  .image-reveal {
+    @apply overflow-hidden rounded-sm;
+  }
+  
+  .image-reveal img {
+    @apply transition-transform duration-700 ease-out;
+  }
+  
+  .image-reveal:hover img {
+    transform: scale(1.05);
+  }
+  
+  /* Nav Link */
+  .nav-link {
+    @apply relative text-sm font-medium tracking-wide text-foreground/80 transition-colors duration-300
+           hover:text-foreground;
+  }
+  
+  .nav-link::after {
+    @apply absolute left-0 bottom-0 w-full h-px bg-primary origin-left transition-transform duration-300 scale-x-0;
+    content: '';
+  }
+  
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply scale-x-100;
+  }
+  
+  /* Form Inputs */
+  .input-elegant {
+    @apply w-full px-4 py-4 bg-transparent border-b border-border text-foreground
+           placeholder:text-muted-foreground/60 transition-all duration-300
+           focus:outline-none focus:border-primary;
+  }
+  
+  /* Scroll Indicator */
+  .scroll-indicator {
+    @apply absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2;
+  }
+  
+  .scroll-indicator::after {
+    @apply w-px h-12 bg-gradient-to-b from-foreground/40 to-transparent;
+    content: '';
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.4; height: 48px; }
+    50% { opacity: 0.8; height: 64px; }
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70;
+  }
+  
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
